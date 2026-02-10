@@ -1,0 +1,36 @@
+{
+  "threads": [],
+  "errors": [
+    {
+      "userId": "user_39QPTiLbWSmr6ielfgiL57UcCWy",
+      "stack": "react",
+      "error": "\nError: Text content does not match server-rendered HTML.\nWarning: Text content did not match. Server: \"10:00:00 AM\" Client: \"10:00:01 AM\"\n    at span\n    at h1\n    at div\n    at Page\n",
+      "title": "React Hydration Error: Server and Client Time Mismatch",
+      "summary": "The server-rendered HTML for the time does not match the client-rendered HTML due to the time updating between server and client rendering, causing a hydration error.",
+      "context": "\nexport default function Page() {\n  const time = new Date().toLocaleTimeString();\n  return (\n    <div>\n       <h1>Current Time: {time}</h1>\n    </div>\n  );\n}\n\\n\\nUser is trying to display the current time in a Next.js Server Component that hydrates on the client.",
+      "solution": "```jsx\nimport { useState, useEffect } from 'react';\n\nexport default function Page() {\n  const [time, setTime] = useState('');\n\n  useEffect(() => {\n    setTime(new Date().toLocaleTimeString());\n  }, []);\n\n  return (\n    <div>\n      <h1>Current Time: {time}</h1>\n    </div>\n  );\n}\n```\n\n**Explanation:**\n\n1.  **`useState('')`**:  Initializes the `time` state variable with an empty string. This ensures the server initially renders the time as an empty string, avoiding the hydration mismatch.\n2.  **`useEffect(() => { ... }, [])`**: This effect hook runs *only* on the client-side after the initial render.  \n3.  **`setTime(new Date().toLocaleTimeString())`**: Inside the `useEffect`, the `setTime` function updates the `time` state with the current time, causing the component to re-render on the client with the correct time. The empty dependency array `[]` ensures that the effect runs only once after the initial render.",
+      "tags": [
+        "react",
+        "hydration",
+        "server-side rendering",
+        "client-side rendering",
+        "next.js"
+      ],
+      "id": "fb685cd7-ac41-428e-9ade-8618c4603426",
+      "timestamp": "2026-02-09T08:47:14.364Z"
+    },
+    {
+      "stack": "test-verification",
+      "error": "Verification Error",
+      "title": "Verification Title",
+      "summary": "Verification Summary",
+      "context": "Verification Context",
+      "tags": [
+        "verification"
+      ],
+      "solution": "Fixed!",
+      "id": "d7e3513c-5390-42a5-a6ff-1496098d6e3e",
+      "timestamp": "2026-02-09T08:46:19.504Z"
+    }
+  ]
+}
